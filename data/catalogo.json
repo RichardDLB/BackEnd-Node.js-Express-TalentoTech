@@ -1,0 +1,84 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "NoteBook",
+      "price": 5000,
+      "categoriaId": 2
+    },
+    {
+      "id": 2,
+      "name": "Mouse",
+      "price": 25000,
+      "categoriaId": 2
+    },
+    {
+      "id": 4,
+      "name": "Monitor",
+      "price": 150000,
+      "categoriaId": 3
+    },
+    {
+      "id": 5,
+      "name": "Lampara Azul",
+      "price": 9000,
+      "categoriaId": 1
+    },
+    {
+      "id": 6,
+      "name": "Memoria Ram",
+      "price": 29000,
+      "categoriaId": 1
+    },
+    {
+      "id": 8,
+      "name": "Mouse Gammer",
+      "price": 25000,
+      "categoriaId": 1
+    },
+    {
+      "id": 9,
+      "name": "Mouse Gammer",
+      "price": 55000,
+      "categoriaId": 1
+    },
+    {
+      "id": 10,
+      "name": "Mouse Gammer",
+      "price": 25000,
+      "categoriaId": 1
+    },
+    {
+      "id": 11,
+      "name": "Torre Gammer",
+      "price": 25000,
+      "categoriaId": 1
+    },
+    {
+      "id": 12,
+      "name": "Auricular Gammer",
+      "price": 60000,
+      "categoriaId": 1
+    },
+    {
+      "id": 13,
+      "name": "Auricular Gammer",
+      "price": 60000,
+      "categoriaId": 1
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "Computadoras"
+    },
+    {
+      "id": 2,
+      "name": "Perifericos"
+    },
+    {
+      "id": 3,
+      "name": "Monitores"
+    }
+  ]
+}

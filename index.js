@@ -1,35 +1,52 @@
-import express from "express";
-import cors from "cors";
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import bodyParser from 'body-parser';
 
-import productsRouter from "./src/routes/products.routes.js";
-import categoriasRouter from "./src/routes/categorias.routes.js";
-import authRouter from "./src/routes/auth.router.js";
+import productsRouter from './src/routes/products.routes.js';
+import authRouter from './src/routes/auth.routes.js';
 
-// 1. Crear la aplicación de Express (el servidor principal)
 const app = express();
 
-// 2. Middlewares esenciales
+// Middlewares globales
 app.use(cors());
-app.use(express.json()); // ¡Vital para poder leer el body en formato JSON en las peticiones POST!
+app.use(bodyParser.json());
 
-// 3. Definir las rutas directamente en la aplicación
 app.use((req, res, next) => {
     console.log(`${req.method} ${req.url}`);
     next();
 });
 
+// Ruta base de estado
 app.get('/', (req, res) => {
-    res.send('API del curso funcionando');
+    res.json({ message: 'API de Productos funcionando correctamente' });
 });
 
-app.use(categoriasRouter);
-app.use("/api/products", productsRouter);
-app.use("/api/auth", authRouter);
+// Rutas de la aplicación
+app.use('/api/products', productsRouter);
+app.use('/auth', authRouter);
 
+// Middleware para rutas desconocidas (404)
+app.use((req, res) => {
+    res.status(404).json({
+        error: `Ruta no encontrada: ${req.method} ${req.originalUrl}`
+    });
+});
 
-// 4. Iniciar el servidor
-const PORT = 3000;
+// Middleware global de manejo de errores (400 / 500)
+app.use((err, req, res, next) => {
+    if (err instanceof SyntaxError && err.status === 400 && 'body' in err) {
+        return res.status(400).json({ error: 'JSON inválido en el cuerpo de la petición' });
+    }
+
+    console.error('Error inesperado:', err);
+    res.status(err.status || 500).json({
+        error: err.message || 'Error interno del servidor'
+    });
+});
+
+const PORT = process.env.PORT || 3000;
 
 app.listen(PORT, () => {
-    console.log(`http://localhost:${PORT}`);
+    console.log(`Servidor corriendo en http://localhost:${PORT}`);
 });

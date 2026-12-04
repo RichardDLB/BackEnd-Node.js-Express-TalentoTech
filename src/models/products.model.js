@@ -1,23 +1,19 @@
-// Agrega doc y getDoc aquí:
 import { collection, addDoc, getDocs, doc, getDoc, updateDoc, deleteDoc } from 'firebase/firestore';
 import { db } from '../config/firebase.js';
 
 const productsCollection = collection(db, 'products');
 
 export const findAll = async (categoriaId) => {
-
     const productsSnapshot = await getDocs(productsCollection);
     const products = productsSnapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }));
 
     if (!categoriaId) {
         return products;
     }
-    return products.filter((p) => p.categoriaId === parseInt(categoriaId));
+    return products.filter((p) => String(p.categoriaId) === String(categoriaId));
 };
 
 export const findById = async (id) => {
-    // const { products } = await readCatalogo();
-    // return products.find((p) => p.id === parseInt(id));
     const docRef = doc(productsCollection, id);
     const docSnap = await getDoc(docRef);
 
@@ -26,7 +22,6 @@ export const findById = async (id) => {
     }
 
     return { id: docSnap.id, ...docSnap.data() };
-
 };
 
 export const create = async ({ name, price, categoriaId }) => {
